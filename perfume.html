@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Application Assist</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>University Application Assist</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#apply">Apply</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="home">
+    <div class="home-content">
+        <h2>
+            Apply to University<br>
+            <span>Without Stress</span>
+        </h2>
+
+        <p class="home-subtitle">
+            We help students apply to multiple universities, TVET colleges,
+            NSFAS and bursaries across South Africa.
+        </p>
+
+        <!-- ICON FEATURES -->
+        <div class="home-icons">
+            <div><i class="fa-solid fa-building-columns"></i> Multiple Universities</div>
+            <div><i class="fa-solid fa-graduation-cap"></i> TVET & Degrees</div>
+            <div><i class="fa-solid fa-bolt"></i> Fast & Reliable</div>
+        </div>
+
+        <div class="home-actions">
+            <a href="#apply" class="home-btn primary">
+                <i class="fa-solid fa-file-pen"></i> Start Application
+            </a>
+
+            <a href="https://wa.me/27820732897" target="_blank" class="home-btn secondary">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="products" id="services">
+    <div class="product">
+        <h3>
+            <i class="fa-solid fa-building-columns"></i>
+            Application Assistance
+        </h3>
+
+        <p class="price">From R150</p>
+
+        <p>
+            We assist with accurate applications to multiple universities
+            and TVET colleges.
+        </p>
+
+        <a
+          href="https://wa.me/27820732897"
+          target="_blank"
+          class="whatsapp-btn"
+        >
+            <i class="fa-brands fa-whatsapp"></i> Talk to an Advisor
+        </a>
+    </div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section id="apply" class="form-section">
+    <h2>
+        <i class="fa-solid fa-file-lines"></i>
+        Online Application Form
+    </h2>
+
+    <form class="application-form" onsubmit="sendToWhatsApp(); return false;">
+
+        <label><i class="fa-solid fa-user"></i> Full Name</label>
+        <input type="text" id="name" required>
+
+        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+        <input type="email" id="email" required>
+
+        <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label>
+            <i class="fa-solid fa-building-columns"></i>
+            Select University
+        </label>
+        <select id="university" required>
+            <option value="">-- Select University --</option>
+            <option>University of Pretoria (UP)</option>
+            <option>University of Johannesburg (UJ)</option>
+            <option>Tshwane University of Technology (TUT)</option>
+            <option>University of Cape Town (UCT)</option>
+            <option>University of the Witwatersrand (WITS)</option>
+            <option>UNISA</option>
+            <option>TVET College</option>
+        </select>
+
+        <label>
+            <i class="fa-solid fa-graduation-cap"></i>
+            Qualification Level
+        </label>
+        <select id="level" required>
+            <option value="">-- Select Level --</option>
+            <option>Certificate</option>
+            <option>Diploma</option>
+            <option>Bachelor Degree</option>
+            <option>Postgraduate</option>
+        </select>
+
+        <label><i class="fa-solid fa-message"></i> Message (Optional)</label>
+        <textarea id="message" rows="4"></textarea>
+
+        <button type="submit">
+            <i class="fa-brands fa-whatsapp"></i>
+            Submit Application
+        </button>
+    </form>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2><i class="fa-solid fa-circle-info"></i> About Us</h2>
+    <p>
+        We help students submit correct applications to multiple institutions,
+        reducing mistakes and improving acceptance chances.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2><i class="fa-solid fa-address-book"></i> Contact Us</h2>
+    <p><i class="fa-brands fa-whatsapp"></i> 082 073 2897</p>
+    <p><i class="fa-solid fa-envelope"></i> info@universityassist.co.za</p>
+</section>
+
+<!-- WHATSAPP SCRIPT -->
+<script>
+function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var phone = document.getElementById("phone").value;
+    var university = document.getElementById("university").value;
+    var level = document.getElementById("level").value;
+    var message = document.getElementById("message").value;
+
+    var whatsappNumber = "27820732897";
+
+    var text =
+        "NEW APPLICATION REQUEST%0A%0A" +
+        "Name: " + name + "%0A" +
+        "Email: " + email + "%0A" +
+        "Phone: " + phone + "%0A" +
+        "University: " + university + "%0A" +
+        "Level: " + level + "%0A%0A" +
+        "Message: " + message;
+
+    window.open("https://wa.me/" + whatsappNumber + "?text=" + text, "_blank");
+}
+</script>
+
+</body>
+</html>
